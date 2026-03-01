@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>六朝烟水间——ChinaVis2023</title>
+    <!--网页标题左侧显示-->
+    <link rel="icon" href="images/index_title.ico" type="image/x-icon">
+    <!--收藏夹显示图标-->
+    <link rel="shortcut icon" href="images/index_title.ico" type="image/x-icon">
+
+    <link rel="preload" href="ttf/FZCuJinLJW.TTF" as="font">
+    <link rel="preload" href="ttf/FZQKBYSJW.TTF" as="font">
+    <link rel="preload" href="ttf/FZXiJinLJW.TTF" as="font">
+    <link href="./src/main.css" rel="stylesheet" type="text/css"/>
+    <link href="./src/navi.css" rel="stylesheet" type="text/css"/>
+    <link href="./src/timeline.css" rel="stylesheet" type="text/css"/>
+    <link href="./src/chart2.css" rel="stylesheet" type="text/css"/>
+    <link href="./src/chart3.css" rel="stylesheet" type="text/css"/>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://d3js.org/d3.v5.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+<body>
+    <img src="./images/金陵.png" class="bg-image">
+    <header>
+        <label id="title"></label>
+         <!-- 在 header 中添加一个按钮元素 -->
+        <!-- <button id="move-btn">显示任务栏</button> -->
+        <img id="move-btn" class="move-btn" src="./images/logo3.png">
+
+        <div style="padding-top: 20px; padding-left: 20px;">
+            <p style="display: inline;font-size: 12px;   ">展示选项：</p>
+            <div style="display: inline;font-size: 12px;  " class="dropdown-wrapper">
+                <select id="selectBox1">
+                      <option value="">全选</option>
+                      <option value="地点">地点</option>
+                      <option value="作品">作品</option>
+                      <option value="事件">事件</option>
+                </select>
+            </div>
+            
+            <p style="display: inline;font-size: 12px;  ">作品情感：</p>
+            <div style="display: inline; font-size: 12px;  " class="dropdown-wrapper">
+            <select id="selectBox2">
+                  <option value="">全选</option>
+                  <option value="悲">悲</option>
+                  <option value="惧">惧</option>
+                  <option value="乐">乐</option>
+                  <option value="怒">怒</option>
+                  <option value="思">思</option>
+                  <option value="喜">喜</option>
+                  <option value="忧">忧</option>
+            </select>
+            </div>
+        
+            <p style="display: inline;font-size: 12px;  ">南京别称：</p>
+            <div style="display: inline; font-size: 12px; " class="dropdown-wrapper">
+                <select id="selectBox3">
+                    <option value="">全选</option>
+                    <option value="金陵">金陵</option>
+                    <option value="建康">建康</option>
+                    <option value="建业">建业</option>
+                    <option value="秣陵">秣陵</option>
+                    <option value="南京">南京</option>
+                    <option value="孝陵">孝陵</option>
+                </select>
+            </div>
+        </div>
+        
+    <!-- </div> -->
+
+<!-- <div style="margin-bottom: 50px;"> -->
+        <label id="graph_select"></label>
+        <label class="navi_right btn_chart1">
+            <button class="navi_btn" style="cursor: pointer;">白鹭芳洲</button>&nbsp;
+        </label>
+        <label class="navi_right btn_chart2">
+            <button class="navi_btn" style="cursor: pointer;">桨声灯影</button>&nbsp;
+        </label>
+        <label class="navi_right btn_chart3">
+            <button class="navi_btn" style="cursor: pointer;">天下文枢</button>&nbsp;
+        </label>
+    <!-- </div> -->
+
+    </header>
+
+
+
+    <div id="main">
+        <div id="graph" style="font-size: 12px; color:#515151">
+        
+            <br>
+            <br>
+
+
+            <!-- <svg id="map" width="1000" height="200"></svg> -->
+        </div>
+
+    <!-- <div id="right-view"> -->
+        <div class="chart"></div>
+        <div class="chart2">
+            <div class="chart2_line"></div>
+            <div class="chart2_wc"></div>
+            <div class="chart2_bar"></div>
+            <div class="chart2_list"></div>
+            <svg>
+                <linearGradient id="textGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="20%" stop-color="#ffffff"></stop>
+                    <stop offset="100%" stop-color="#0082ff"></stop>
+                </linearGradient>
+            </svg>
+        </div>
+        <div class="chart3"></div>
+    <!-- </div> -->
+    </div>
+    <footer>
+        <div id="river">
+            <button id="play-pause-btn">Play/Pause</button>
+        </div>
+    </footer> 
+</body>
+<script src="./js/lib/echarts.js"></script>
+<script src="js/lib/echarts-wordcloud.js"></script>
+<script src="js/constant.js"></script>
+<script src="js/map.js"></script>
+<script src="js/timeline_river.js"></script>
+<script src="js/land.js"></script>
+<script src="js/chart2.js"></script>
+<script src="js/chart3.js"></script>
+<script src="js/btn_click.js"></script>
+<script>
+    // 监听按钮的点击事件
+    document.querySelector('#move-btn').addEventListener('click', function() {
+        // 改变容器元素的宽度
+    document.querySelector('#graph').style.flex = '1 1 600px';
+        // 控制 SVG 画布移动到左边
+        document.querySelector('#map-svg').classList.add('move-left');
+          // 控制右边视图显示
+        document.querySelectorAll('.chart').forEach(function(element) {
+            element.style.visibility = 'visible';
+            element.style.opacity = '1';
+        });
+    });
+    </script>
+</html>
